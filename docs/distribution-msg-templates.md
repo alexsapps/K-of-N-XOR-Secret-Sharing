@@ -55,7 +55,7 @@ incapacitated or unavailable, do not disclose to others.
 >
 > Collect <b>&lt;K&gt;</b> shares with matching labels and apply the algorithm to combine:
 >
-> https://github.com/alexsapps/K-of-N-XOR-Secret-Sharing/blob/be416daa577b03add5f99aee3129cea0a630e7cb/b64/3ofN-XOR-combine.py
+> https://github.com/alexsapps/K-of-N-XOR-Secret-Sharing/blob/4126d061c77ac1292e389ab1bfe82023d2b42035/b64/3ofN-XOR-combine.py
 >
 > If the code above is unavailable, rewrite it as follows: decode the base64-encoded strings into byte sequences,
 compute the bitwise XOR of corresponding bytes, and decode the resulting byte sequence as a UTF-8 string.
