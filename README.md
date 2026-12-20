@@ -72,7 +72,7 @@ After identifying `N=5` shareholders (e.g. trusted friends or places), run the s
 of them:
 
 ```
-$ python3 ./3of5-XOR-Split.py
+$ python3 ./hex/3of5-XOR-Split.py
 Enter the secret to be split: 🔥Secret🔥
 Shareholder 1:
   Set A: 565625aa68fb4c5d293ef46b6982
@@ -125,7 +125,7 @@ guidance.
 Enter any 3 shares from the same set. To do this, you might obtain the full list of shares from each of 3 shareholders, and then identify the letter that occurs in each of them and use the shares for that set. For example, shareholders #2, #3 and #5 all have shares for set "H".
 
 ```
-$ python3 ./3ofN-XOR-combine.py 
+$ python3 ./hex/3ofN-XOR-combine.py 
 Enter 3 shares (hex format) to reconstruct the secret:
 Share 1: 60c04a94d4e2fbfebbe5135346d4
 Share 2: 707d73a6cd77c127f6994bf5c37c
