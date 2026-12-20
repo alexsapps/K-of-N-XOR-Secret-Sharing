@@ -64,7 +64,11 @@ That's it! Now, if you forget your secret, just ask your shareholders to provide
 ## Code usage
 
 First, [install Python](https://www.google.com/search?q=install+python) if you don't already have it.
-Then download the Python files in this repo and follow the below example.
+Then download the Python files in the [`b64`](b64) folder of this repo and follow the below example.
+
+The scripts in the [`b64`](b64) folder write shares in base64, which is more compact than hex. The original hex
+versions are kept in the [`hex`](hex) folder for reference and for combining shares that were made with them; see
+[`hex/README.md`](hex/README.md). Shares made by one version can only be combined with that same version.
 
 ### Splitting
 
@@ -72,47 +76,47 @@ After identifying `N=5` shareholders (e.g. trusted friends or places), run the s
 of them:
 
 ```
-$ python3 ./3of5-XOR-Split.py
+$ python3 ./b64/3of5-XOR-Split.py
 Enter the secret to be split: 🔥Secret🔥
 Shareholder 1:
-  Set A: 565625aa68fb4c5d293ef46b6982
-  Set B: 760c39261e21ba92bd8da198191d
-  Set C: f7bd089ab72d68ad5162fefd1a75
-  Set D: c975f340d1d38aa6fed82f35e37e
-  Set E: 89491092e5bbe2fcf14f18cd28d8
-  Set F: 51508f6b3bed424c289d154d12a8
+  Set A: sj2TfEV8zpe+dw5E94M=
+  Set B: nQqyWdWZ1h0Vs7lFcYg=
+  Set C: ADQx/2bi8zcMos045Dk=
+  Set D: qmTPzctq8lI43kNc1ZY=
+  Set E: /SbTcyz3Qdi7eza77KI=
+  Set F: Zb3Z1aVJo9trlgt6K1I=
 
 Shareholder 2:
-  Set A: 238dfe8478365cad4e9f54f0fd79
-  Set B: 9e5f2002bf221f850fef22214a5e
-  Set C: 286d51711870a5128c629e271743
-  Set G: 150d54cbfc9c1a61713f41adf900
-  Set H: 60c04a94d4e2fbfebbe5135346d4
-  Set I: 9a1384ba0d2ebbb1e694a26006f4
+  Set A: 7eKSlzGPVJODIvzwydk=
+  Set B: cjADF12wGdWTgsC8t8Q=
+  Set C: g0WFDrzbAY2ejslLyZY=
+  Set G: opl/70BTtdYynItKo5I=
+  Set H: JHgYpJqmCzIv6pX6YUo=
+  Set I: 6+hD1ZnuqRoOxYFwbfM=
 
 Shareholder 3:
-  Set A: 85444f8b43a8738202d55004005e
-  Set D: d8554e969b4e75d80b445b3259a9
-  Set E: 254db616166434752e03cd513486
-  Set G: 72aee438ee4db86ea63870661c77
-  Set H: 707d73a6cd77c127f6994bf5c37c
-  Set J: 05fc2df450836f1e4a1997bfa212
+  Set A: r0CVTieW+XZYIQIrqv8=
+  Set D: z+ZKDeVp8hyBYCJD9Tk=
+  Set E: pNoAZsTRo0fN3bxHPnk=
+  Set G: TqszmQyyTF2xbOlM/Sw=
+  Set H: M0c5seny73rnB8iQP6E=
+  Set J: gTb/fjkRYdsrHMUCo0w=
 
 Shareholder 4:
-  Set B: 18cc8d81f266c665d7167326c7e6
-  Set D: e1bf297319f89c0c90e884982e72
-  Set F: 17f096c5fa229416b03e48100793
-  Set G: 973c245641b4c17db273c15471d2
-  Set I: 2df13a4c3e0aeb3050e5038739e3
-  Set J: 7d62d0581baf4702f669fbce0652
+  Set B: H6Ul69tMrLrjRYlmUuk=
+  Set D: lR0RZX1mYzzcypGAtAo=
+  Set F: BidvnLsDdgojyUcuxTw=
+  Set G: HK3Y0x+EmvnmhJKZyhs=
+  Set I: TGz0DroKbzeqhVaMxDk=
+  Set J: KgZNtzhTtgVoHGt5G7o=
 
 Shareholder 5:
-  Set C: 2f4fcd4efc38aecdb87490459993
-  Set E: 5c9b3221a0bab5fbba38250388fb
-  Set F: b63f8d0b92aab528fdd7adc2819e
-  Set H: e022ad974af059ab2808a839110d
-  Set I: 477d2a53604133f3d3055178abb2
-  Set J: 8801690918494b6ed9049cee30e5
+  Set C: c+4gVIlckcj3WPTsuQo=
+  Set E: qWNHsLtDge0T0npjRn4=
+  Set F: kwUi7E0vtqMtK7zLess=
+  Set H: 56C1sCAxhzqtma31yk4=
+  Set I: VxsjfnCBpV/BNCdjPW8=
+  Set J: W68mbFIntKwmdF7kLFM=
 
 $
 ```
@@ -125,11 +129,11 @@ guidance.
 Enter any 3 shares from the same set. To do this, you might obtain the full list of shares from each of 3 shareholders, and then identify the letter that occurs in each of them and use the shares for that set. For example, shareholders #2, #3 and #5 all have shares for set "H".
 
 ```
-$ python3 ./3ofN-XOR-combine.py 
-Enter 3 shares (hex format) to reconstruct the secret:
-Share 1: 60c04a94d4e2fbfebbe5135346d4
-Share 2: 707d73a6cd77c127f6994bf5c37c
-Share 3: e022ad974af059ab2808a839110d
+$ python3 ./b64/3ofN-XOR-combine.py
+Enter 3 shares (base64 format) to reconstruct the secret:
+Share 1: JHgYpJqmCzIv6pX6YUo=
+Share 2: M0c5seny73rnB8iQP6E=
+Share 3: 56C1sCAxhzqtma31yk4=
 
 Reconstructed Secret: 🔥Secret🔥
 $
